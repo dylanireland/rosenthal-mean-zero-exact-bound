@@ -1,0 +1,404 @@
+% The exact Rosenthal-type bound for mean-zero random variables and 3 < p < 4. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact Rosenthal-type bound for mean-zero random variables and 3 < p < 4}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\re}{\operatorname{Re}}
+
+\title[The exact Rosenthal-type bound]{The exact Rosenthal-type bound for mean-zero random variables and $3<p<4$}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60E15, 60E07, 60E10}
+\keywords{Rosenthal inequality, best constant, sums of independent random variables, moments, characteristic function}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be a sum of independent random variables $X_1,\dots,X_n$ with mean zero, and let $A=\sum E|X_i|^p$ and $B=\sum E X_i^2$. We show that for
+$2<p\le4$ the supremum of $E|S|^p$ for given $A$ and $B$ is $A+B^{p/2}E|Z|^p$, where $Z$ is a standard normal variable. So the best constant in Rosenthal's
+inequality $E|S|^p\le C\max(A,B^{p/2})$ is $1+E|Z|^p$, as Ibragimov and Sharakhmetov conjectured in 2001. New is the range $3<p<4$, which Pinelis left open in
+2015. For $p\le3$ the result is due to Tyurin and Pinelis. The bound also holds for random vectors in a Hilbert space. For $p\le3$ there is a stronger form with an
+additional independent summand $Y$, and Pinelis expected it for $3<p<4$, too. We prove it for symmetric $Y$, and we show that for every $p$ in $(3,4)$ it
+fails for some $Y$ with mean zero and only two values.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Add $n$ independent random errors $X_1,\dots,X_n$ with mean zero. How large is the sum $S=X_1+\dots+X_n$? The mean of $S^2$ is exactly the sum of the numbers
+$\E X_i^2$. For the moments $\E|S|^p$ with $p>2$, which give more weight to rare large values, there is no such formula. But Rosenthal \cite{Rosenthal} proved in
+1970 that two simple numbers control them:
+\begin{equation}\label{eq:rosenthal}
+  \E|S|^p\le C_p\max\bigl(A,B^{p/2}\bigr),\qquad A=\sum_{i=1}^n\E|X_i|^p,\qquad B=\sum_{i=1}^n\E X_i^2 ,
+\end{equation}
+where $C_p$ depends on $p$ only, and not on $n$ or on the distributions. Both numbers are needed. If there are very many small errors, then $S$ is almost
+normal, and $\E|S|^p$ is close to $B^{p/2}\E|Z|^p$, where $Z$ is a standard normal variable. If there is only one error, then $\E|S|^p=A$. The inequality comes from the
+geometry of Banach spaces. It is a standard tool in probability theory and statistics, for example for error bounds and for the speed of convergence in laws of large numbers.
+
+The \emph{best constant} in \eqref{eq:rosenthal} is the smallest $C_p$ for which the inequality is always true. This note finds it for $3<p<4$, where it was not known.
+In fact we find the largest possible value of $\E|S|^p$ for all given $A$ and $B$.
+
+\begin{theorem}\label{thm:main}
+Let $2<p\le4$ and $A,B>0$. The supremum of $\E|X_1+\dots+X_n|^p$, over all $n$ and all independent real random variables $X_1,\dots,X_n$ with mean zero,
+$\sum\E|X_i|^p=A$ and $\sum\E X_i^2=B$, is
+\[
+  A+B^{p/2}\E|Z|^p,\qquad\text{where}\quad\E|Z|^p=\frac{2^{p/2}}{\sqrt\pi}\,\Gamma\Bigl(\frac{p+1}2\Bigr).
+\]
+\end{theorem}
+
+In words: the worst case is a normal error plus one error that is very rare and very large. The normal part contributes $B^{p/2}\E|Z|^p$, and the rare part contributes $A$.
+Since $A+B^{p/2}\E|Z|^p\le(1+\E|Z|^p)\max(A,B^{p/2})$, with equality for $A=B=1$, and since $A,B>0$ are arbitrary, we get the best constants.
+
+\begin{corollary}\label{cor:constant}
+For $2<p\le4$ the best constant in \eqref{eq:rosenthal} is $1+\E|Z|^p$. An inequality $\E|S|^p\le c_1A+c_2B^{p/2}$ is always true if and only if $c_1\ge1$ and $c_2\ge\E|Z|^p$.
+\end{corollary}
+
+For example, it is $2.5958$ for $p=3$, $3.1501$ for $p=3.5$, and $4$ for $p=4$ (rounded). So if $A=B=1$, then $\E|S|^{3.5}$ is never larger than $1+\E|Z|^{3.5}\approx3.1501$, but it can be
+as close to this number as one wants.
+
+\smallskip\noindent\emph{What was known.} A random variable $X$ is \emph{symmetric} if $X$ and $-X$ have the same distribution. For symmetric $X_i$ and $2<p<4$ the supremum was found by
+Ibragimov and Sharakhmetov \cite[(3)]{IS97}, and the best constant also by Figiel, Hitczenko, Johnson, Schechtman and Zinn \cite{FHJSZ}. For symmetric $X_i$ and $p>4$ the extremal
+variable is a difference of two Poisson variables (Utev \cite{Utev}). See \cite{CET} for an extension to mixtures.
+
+If the $X_i$ only have mean zero, then the supremum was found for $p=4,6,8,\dots$ by Bestsennaya and Utev \cite{BU}. Ibragimov and Sharakhmetov \cite{IS01} found the best constant for
+these $p$, and conjectured that for $2<p<4$ it is the same as for symmetric variables (p.~130 there). Pinelis \cite[Theorem~1.3]{P15} gives the exact bound for $p\ge5$, where a centered Poisson variable
+is extremal, and treats $p=4$ as well. For $2<p\le3$ the answer is as in Theorem~\ref{thm:main} \cite[Theorem~1.5]{P15}; this is based on a theorem of Tyurin
+\cite{Tyurin}; for $p=3$ see also \cite{P13}. About the rest Pinelis writes: \emph{The cases $p\in(3,4)$ and $p\in(4,5)$ remain open.} So the range $3<p<4$ of Theorem~\ref{thm:main} is new, and
+it completes the proof of the conjecture for $2<p<4$. The range $4<p<5$, which is the other open case of \cite{P15}, needs other methods and is not treated here.
+
+\smallskip\noindent\emph{Random vectors.} The bound does not depend on the dimension. Let $H$ be a real separable Hilbert space.
+
+\begin{theorem}\label{thm:vectors}
+Let $2<p\le4$, let $X_1,\dots,X_n$ be independent random vectors in $H$ with mean zero and $\E|X_i|^p<\infty$, let $S$ be their sum, and let $G$ be a normal (Gaussian) random vector with
+mean zero and the same covariance as $S$. With $A=\sum\E|X_i|^p$ and $B=\sum\E|X_i|^2$ we have
+\[
+  \E|S|^p\le A+\E|G|^p\le A+B^{p/2}\E|Z|^p .
+\]
+\end{theorem}
+
+So the best constant for mean-zero vectors in $H$ is again $1+\E|Z|^p$. We have not found this result in the literature for any $p<4$.
+
+\smallskip\noindent\emph{An additional summand.} Theorem~1.5 in \cite{P15} is stronger. It has a further random variable $Y$ that is independent of the $X_i$: for $2<p\le3$ and every $Y$ with $\E|Y|^p<\infty$ the
+supremum of $\E|Y+S|^p$ for given $A$ and $B$ is $A+\E|Y+B^{1/2}Z|^p$. Pinelis expected the same for $3<p<4$. This is true for symmetric $Y$, but not in general, not even if $Y$ has mean zero.
+
+\begin{theorem}\label{thm:extra}
+Let $3<p<4$. \textup{(a)} In Theorem~\textup{\ref{thm:vectors}}, let $Y$ be a symmetric random vector in $H$ with $\E|Y|^p<\infty$ that is independent of $X_1,\dots,X_n$ and of $G$. Then $\E|Y+S|^p\le A+\E|Y+G|^p$.
+
+\textup{(b)} There are independent real random variables $Y$ and $X_1$ with mean zero and two values each such that $\E|Y+X_1|^p>\E|X_1|^p+\E|Y+B^{1/2}Z|^p$, where $B=\E X_1^2$ and $Z$ is independent of $Y$.
+\end{theorem}
+
+\noindent\emph{The idea.} For $2<p<4$ the function $|x|^p$ is an integral of functions $\cos tx-1+t^2x^2/2$ with positive weights. So $\E|S|^p$, $A$ and $\E|G|^p$ are integrals, and we can
+compare the integrands. Section~\ref{sec:poisson} first replaces $S$ by a compound Poisson variable, a known step for $p\ge3$, and then the comparison takes one line.
+Section~\ref{sec:direct} has a second proof, without this step, for all $2<p<4$.
+
+\section{Moments as integrals}\label{sec:integral}
+
+Let $2<p<4$ and $d\ge1$. There is a constant $c=c(p,d)>0$ such that for every random vector $\xi$ in $\RR^d$ with $\E|\xi|^2<\infty$
+\begin{equation}\label{eq:mean}
+  \E|\xi|^p=c\int_{\RR^d}\Bigl(\re\E e^{i\ip t\xi}-1+\frac{\E\ip t\xi^2}2\Bigr)\frac{dt}{|t|^{p+d}} .
+\end{equation}
+Indeed, if $\xi=x$ is constant, then the integrand is $(\cos\ip tx-1+\ip tx^2/2)\,|t|^{-p-d}\ge0$. It is $O(|t|^{4-p-d})$ for small $t$ and $O(|t|^{2-p-d})$ for large $t$, so the integral is finite. It does not change under rotations of $x$,
+and the substitution of $t/|x|$ for $t$ shows that it is a multiple of $|x|^p$. In general we take the mean over the values of $\xi$. For $d=1$ the formula is due to von Bahr \cite[Lemma~4]{Bahr}, with $c=-\Gamma(p+1)\sin(\pi p/2)/\pi$; see
+\cite[Section~3.4]{P18}.
+
+Let $X_1,\dots,X_n,S,G,A,B$ be as in Theorem~\ref{thm:vectors} with $H=\RR^d$. For $t\in\RR^d$ and $r\ge0$ we put
+\[
+  u(t)=\sum_i\E(1-\cos\ip t{X_i}),\qquad w(t)=\frac12\sum_i\E\ip t{X_i}^2,\qquad\Phi(r)=e^{-r}-1+r .
+\]
+Since $0\le1-\cos s\le s^2/2$, we have $0\le u\le w$. The function $\Phi$ is increasing, and $\E e^{i\ip tG}=e^{-w(t)}$. So by \eqref{eq:mean}
+\begin{equation}\label{eq:AG}
+  A=c\int_{\RR^d}(w-u)\,\frac{dt}{|t|^{p+d}},\qquad\E|G|^p=c\int_{\RR^d}\Phi(w)\,\frac{dt}{|t|^{p+d}} .
+\end{equation}
+
+\begin{lemma}\label{lem:principle}
+Let $V$ be a random vector in $\RR^d$ with mean zero and the same covariance as $S$, let $Y$ be a symmetric random vector that is independent of $V$ and has $\E|Y|^p<\infty$, and let
+$\rho(t)=\E e^{i\ip tY}$. If
+\begin{equation}\label{eq:condition}
+  \rho(t)\bigl(\re\E e^{i\ip tV}-e^{-w(t)}\bigr)\le w(t)-u(t)\qquad\text{for all }t\in\RR^d,
+\end{equation}
+then $\E|Y+V|^p\le A+\E|Y+G|^p$.
+\end{lemma}
+
+\begin{proof}
+The function $\rho$ is real, because $Y$ is symmetric. So the integrand in \eqref{eq:mean} is $\rho\re\E e^{i\ip tV}-1+\frac12\E\ip tY^2+w$ for $\xi=Y+V$, and it is
+$\rho e^{-w}-1+\frac12\E\ip tY^2+w$ for $\xi=Y+G$. By \eqref{eq:condition} the first one is at most the second one plus $w-u$. Now integrate and use \eqref{eq:AG}.
+\end{proof}
+
+
+It is enough to prove Theorems~\ref{thm:vectors} and~\ref{thm:extra}(a) for $H=\RR^d$ and $p<4$. For general $H$ we project all vectors to the span of the first $d$ elements of an orthonormal basis and let
+$d\to\infty$ (monotone convergence). The case $p=4$ is the limit $p\to4$, because $|x|^p\le1+|x|^4$. The second inequality of Theorem~\ref{thm:vectors} is simple: $|G|^2$ has the same distribution as $\sum_js_j^2Z_j^2$ with
+independent standard normal variables $Z_j$ and $\sum_js_j^2=B$, and by Minkowski's inequality in $L_{p/2}$ we get $(\E|G|^p)^{2/p}\le\sum_js_j^2(\E|Z_j|^p)^{2/p}=B(\E|Z|^p)^{2/p}$.
+
+\section{The proof with Poisson variables, $3\le p<4$}\label{sec:poisson}
+
+Let $N_1,\dots,N_n$ be Poisson variables with mean $1$, and let $X_i^{(1)},X_i^{(2)},\dots$ be copies of $X_i$, all of them independent. We put $T_i=X_i^{(1)}+\dots+X_i^{(N_i)}$ and $T=T_1+\dots+T_n$.
+
+\begin{lemma}\label{lem:poisson}
+Let $3\le p\le4$, and let $Y$ be a random vector in $\RR^d$ that is independent of all these variables and has $\E|Y|^p<\infty$. Then $\E|Y+S|^p\le\E|Y+T|^p$.
+\end{lemma}
+
+This is known, even for all $p\ge3$. For real variables it is essentially a theorem of Utev \cite[Theorem~4]{Utev}, see \cite[Theorem~A]{P15}, and for vectors in a Hilbert space and $Y=0$ it is a theorem of Pinelis
+\cite[Theorem~7]{P02}. The idea goes back to Prokhorov \cite{Prokhorov}, see also \cite{PU}. For completeness we give a short proof.
+
+\begin{proof}
+Let $f(x)=|x|^p$. First we show that for every $h\in\RR^d$ the second derivative $D^2f(x)[h,h]$ is a convex function of $x$; this is \cite[Corollary~1]{P02}. We may assume that $d\ge2$. Let $|x|=|h|=|k|=1$ and
+$\alpha=\ip xh$, $\beta=\ip xk$, $\gamma=\ip hk$, $g=(4-p)/2$. So $0\le g\le1/2$. We differentiate four times and get
+\begin{align*}
+  \frac{D^4f(x)[h,h,k,k]}{p(p-2)}&=1-2g(\alpha^2+\beta^2)+4g(1+g)\alpha^2\beta^2-8g\alpha\beta\gamma+2\gamma^2\\
+  &\ge1-2g(\alpha^2+\beta^2)+4g(1-g)\alpha^2\beta^2 ,
+\end{align*}
+because as a function of $\gamma$ the first line is smallest for $\gamma=2g\alpha\beta$. The second line is affine in $\alpha^2$ and in $\beta^2$. So its minimum over $0\le\alpha^2,\beta^2\le1$ is one of its
+values $1$, $1-2g$, $1-4g^2$ at the corners, and these are not negative. Since $f$ is homogeneous, $D^2f(x)[h,h]$ is convex on every line that misses $0$. A line through $0$ is a limit of such lines, and $D^2f$ is continuous.
+
+It is enough to prove the lemma for $n=1$, because we can replace $X_1,\dots,X_n$ by $T_1,\dots,T_n$ one after the other. Let $X,X',X^{(1)},X^{(2)},\dots$ be independent copies of $X_1$, and let
+$g_k=\E f(Y+X^{(1)}+\dots+X^{(k)})$. These numbers are finite, and for $k\ge1$ the number $g_{k+1}-2g_k+g_{k-1}$ is the mean of $\psi_y(X')$ over the values $y$ of $Y+X^{(1)}+\dots+X^{(k-1)}$, where $\psi_y(z)=\E\bigl(f(y+X+z)-f(y+X)-f(y+z)+f(y)\bigr)$.
+We have $\psi_y(0)=0$. Moreover, $D^2\psi_y(z)[h,h]=\E D^2f(y+z+X)[h,h]-D^2f(y+z)[h,h]\ge0$ by Jensen's inequality, because $\E X=0$. So $\psi_y$ is convex, and $\E\psi_y(X')\ge\psi_y(\E X')=0$. Hence the sequence
+$g_0,g_1,\dots$ is convex, and $g_k\ge g_1+(k-1)(g_1-g_0)$ for all $k\ge0$. For $k=N_1$ we take the mean and get $\E f(Y+T_1)\ge g_1=\E f(Y+X_1)$, because $\E N_1=1$.
+\end{proof}
+
+The vector $T$ has mean zero and the same covariance as $S$, and its characteristic function is
+\begin{equation}\label{eq:cfT}
+  \E e^{i\ip tT}=\exp\Bigl(\sum_i\E\bigl(e^{i\ip t{X_i}}-1\bigr)\Bigr)=e^{-u(t)+iv(t)},\qquad v(t)=\sum_i\E\sin\ip t{X_i} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:vectors}} for $3\le p<4$]
+Since $\Phi$ is increasing and $u\le w$, we have
+\[
+  \re\E e^{i\ip tT}-1+u=e^{-u}\cos v-1+u\le\Phi(u)\le\Phi(w)=e^{-w}-1+w .
+\]
+This is \eqref{eq:condition} for $V=T$ and $Y=0$. By Lemmas~\ref{lem:poisson} and~\ref{lem:principle} we get $\E|S|^p\le\E|T|^p\le A+\E|G|^p$.
+\end{proof}
+
+If $B>0$, then $u<w$ for almost all $t$, and so $\E|S|^p<A+\E|G|^p$. Hence the supremum in Theorem~\ref{thm:main} is not attained for $3\le p<4$. For Theorem~\ref{thm:extra}(a) we also need a lower bound, because $\rho$ can be negative.
+
+\begin{lemma}\label{lem:twosided}
+We have $|e^{-u}\cos v-e^{-w}|\le w-u$ for all $t$.
+\end{lemma}
+
+\begin{proof}
+We have just seen that $e^{-u}\cos v-e^{-w}\le w-u$. For the other direction let $\delta=w-u$. For $s>0$ the function $\frac23(\cos s-1+\frac{s^2}2)-(s-\sin s)^2/s^2$ tends to $0$ for $s\to0$, and its derivative is
+\[
+  2(s-\sin s)\Bigl(\frac13-\frac{\sin s-s\cos s}{s^3}\Bigr)\ge0,\qquad\text{because}\quad\sin s-s\cos s=\int_0^sx\sin x\,dx\le\frac{s^3}3 .
+\]
+So $(s-\sin s)^2\le\frac23s^2(\cos s-1+\frac{s^2}2)$ for all real $s$. We have $v=-\sum_i\E(\ip t{X_i}-\sin\ip t{X_i})$, because the $X_i$ have mean zero. By the Cauchy-Schwarz inequality
+\[
+  v^2\le\frac23\sum_i\E\ip t{X_i}^2\cdot\sum_i\E\Bigl(\cos\ip t{X_i}-1+\frac{\ip t{X_i}^2}2\Bigr)=\frac43\,w\delta .
+\]
+Hence $1-\cos v\le v^2/2\le\frac23(u+\delta)\delta$. If $\delta\le\frac32$, then
+\[
+  e^{-w}-e^{-u}\cos v\le e^{-u}(1-\cos v)\le\tfrac23\bigl(u+\tfrac32\bigr)e^{-u}\,\delta\le\delta ,
+\]
+because $(u+\frac32)e^{-u}$ is decreasing for $u\ge0$. If $\delta>\frac32$, then $w>\frac32$ and $e^{-w}-e^{-u}\cos v\le e^{-3/2}+1<\frac32<\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:extra}(a)}]
+Since $|\rho|\le1$, Lemma~\ref{lem:twosided} gives \eqref{eq:condition} for $V=T$. By Lemmas~\ref{lem:poisson} and~\ref{lem:principle}, $\E|Y+S|^p\le\E|Y+T|^p\le A+\E|Y+G|^p$.
+\end{proof}
+
+\noindent\emph{Remark on infinitely divisible vectors.} We needed $p\ge3$ only for Lemma~\ref{lem:poisson}. Let $2<p<4$, and let $T$ be any infinitely divisible random vector in $\RR^d$ with mean zero, $\E|T|^2<\infty$ and L\'evy measure
+$\nu$. Let $G$ be normal with mean zero and the same covariance as $T$, and let $Y$ be symmetric and independent of $T$ and of $G$, with $\E|Y|^p<\infty$. Then $\E|Y+T|^p\le\int|x|^p\,\nu(dx)+\E|Y+G|^p$.
+Indeed, by the L\'evy-Khinchin formula $\E e^{i\ip tT}=e^{-u(t)+iv(t)}$ with $u(t)=\frac12Q(t)+\int(1-\cos\ip tx)\,\nu(dx)$ and $v(t)=\int(\sin\ip tx-\ip tx)\,\nu(dx)$, where $Q\ge0$ is a quadratic form, and
+$w(t)=\frac12\E\ip tT^2=\frac12Q(t)+\frac12\int\ip tx^2\,\nu(dx)$. The proofs of Lemmas~\ref{lem:principle} and~\ref{lem:twosided} remain true with $\int F(x)\,\nu(dx)$ in place of $\sum_i\E F(X_i)$.
+
+\section{A proof for all $2<p<4$ without Poisson variables}\label{sec:direct}
+
+We now show that for all $t\in\RR^d$
+\begin{equation}\label{eq:direct}
+  \bigl|\E e^{i\ip tS}\bigr|+u(t)\le e^{-w(t)}+w(t) .
+\end{equation}
+This gives \eqref{eq:condition} for $V=S$ and $Y=0$, and by Lemma~\ref{lem:principle} it proves Theorem~\ref{thm:vectors} for all $2<p<4$. (It also gives Theorem~\ref{thm:extra}(a) for all $2<p<4$ if $\rho\ge0$.)
+
+\begin{lemma}\label{lem:cosines}
+For all $x,y\ge0$ we have $\cos x+\cos y+\Phi(xy/2)\ge0$.
+\end{lemma}
+
+\begin{proof}
+There are $x',y'\in[0,\pi]$ with $x'\le x$, $y'\le y$, $\cos x'=\cos x$ and $\cos y'=\cos y$. Since $\Phi$ is increasing, we may assume that $x,y\in[0,\pi]$. If $x,y\le\pi/2$, then the claim is clear. We use that
+$\cos s\le1-4s^2/\pi^2$ for $0\le s\le\pi/2$, because $\cos\sqrt r$ is a convex function of $r\in[0,\pi^2]$.
+
+\emph{Case 1: $x,y\ge\pi/2$.} Let $x=\pi a$ and $y=\pi b$. Then $\cos x=-\cos(\pi-x)\ge-1+4(1-a)^2$, and the same holds for $y$ and $b$. Hence
+\[
+  \cos x+\cos y\ge-2+4(1-a)^2+4(1-b)^2=2+4(a+b-1)^2-8ab .
+\]
+Let $z=\sqrt{ab}$. Then $a+b\ge2z\ge1$. Since $\Phi(r)>r-1$, the left side of the claim is larger than $2+4(2z-1)^2-8z^2+\frac{\pi^2}2z^2-1=(8+\frac{\pi^2}2)z^2-16z+5$.
+This is positive, because the discriminant $256-20(8+\pi^2/2)=96-10\pi^2$ is negative.
+
+\emph{Case 2: $y\le\pi/2\le x$.} Let $\theta=2(\pi-x)/\pi$, $\eta=4y^2/\pi^2$ and $m=\pi^2/8$. Then $\theta,\eta\in[0,1]$ and $\cos x\ge-(1-\theta^2)$. The product formula for the cosine and $\sum_{k\ge1}(2k-1)^{-2}=m$ give
+\[
+  \cos y=\prod_{k\ge1}\Bigl(1-\frac\eta{(2k-1)^2}\Bigr)\ge(1-\eta)\bigl(1-(m-1)\eta\bigr)=1-m\eta+(m-1)\eta^2 .
+\]
+Let $\zeta=xy/2=2m(1-\theta/2)\sqrt\eta$. If $\zeta\ge2$, then $\Phi(\zeta)\ge\Phi(2)>1\ge-\cos x-\cos y$. If $\zeta<2$, then $e^{-\zeta}\ge(2-\zeta)/(2+\zeta)$, and so
+$\Phi(\zeta)\ge\zeta^2/(2+\zeta)\ge\zeta^2/4=m^2(1-\theta/2)^2\eta$. We add the three bounds and get
+\[
+  \cos x+\cos y+\Phi(\zeta)\ge\Bigl(1+\frac{m^2\eta}4\Bigr)\theta^2-m^2\eta\,\theta+(m-1)\eta(m+\eta) .
+\]
+For $\eta=0$ this is $\theta^2$. For $\eta>0$ the discriminant of this polynomial in $\theta$, divided by $\eta$, is
+\[
+  m^4\eta-(4+m^2\eta)(m-1)(m+\eta)\le m^4\eta-(m-1)\bigl(4m+(4+m^3)\eta\bigr) .
+\]
+The right side is affine in $\eta$. It is $-4m(m-1)<0$ for $\eta=0$ and $m^3-4m^2+4<0$ for $\eta=1$, because $1.2<m<1.3$. So the discriminant is negative for all $\eta\in(0,1]$.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+Let $\xi$ be a real random variable with mean zero, and let $\omega=\frac12\E\xi^2<\infty$. Then $|\E e^{i\xi}|+\E(1-\cos\xi)\le e^{-\omega}+\omega$.
+\end{lemma}
+
+\begin{proof}
+Let $\E e^{i\xi}=|\E e^{i\xi}|\,e^{i\gamma}$. We may assume that $0\le\gamma\le\pi$, because we can replace $\xi$ by $-\xi$. Let $\kappa=(\pi-\gamma)/2$. So $0\le\kappa\le\pi/2$. Then
+\[
+  |\E e^{i\xi}|+\E(1-\cos\xi)=1+\E\bigl(\cos(\xi-\gamma)-\cos\xi\bigr)=1-2\cos\kappa\;\E\cos(\xi+\kappa) .
+\]
+The function $\psi(r)$ that is $-\cos\sqrt r$ for $0\le r\le\pi^2$ and $1$ for $r>\pi^2$ is concave on $[0,\infty)$, and $-\cos s\le\psi(s^2)$ for all real $s$. By Jensen's inequality
+$-\E\cos(\xi+\kappa)\le\psi(\E(\xi+\kappa)^2)=\psi(2\omega+\kappa^2)$. Let $s=\sqrt{2\omega+\kappa^2}$. If $s\le\pi$, then we get
+\[
+  |\E e^{i\xi}|+\E(1-\cos\xi)\le1-2\cos\kappa\cos s=1-\cos(s-\kappa)-\cos(s+\kappa)\le1+\Phi(\omega)
+\]
+from Lemma~\ref{lem:cosines} with $x=s-\kappa$ and $y=s+\kappa$, because $xy/2=\omega$. If $s>\pi$, then $\omega>\frac12(\pi^2-\frac{\pi^2}4)>3$, and the left side of the claim is at most $1+2\cos\kappa\le3$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:direct}]
+Fix $t$, and let $\xi_i=\ip t{X_i}$, $\varphi_i=|\E e^{i\ip t{X_i}}|$, $a_i=\E(1-\cos\xi_i)$ and $\omega_i=\frac12\E\xi_i^2$. The claim is that $\varphi_1\cdots\varphi_n+a_1+\dots+a_n\le e^{-w}+w$ with $w=\omega_1+\dots+\omega_n$.
+We use induction on $n$. For $n=1$ this is Lemma~\ref{lem:one}. For the step let $P$, $U$ and $W$ be the product of the $\varphi_i$, the sum of the $a_i$ and the sum of the $\omega_i$ for $i<n$. Then $P+U\le e^{-W}+W$ and $U\le W$. Hence
+\[
+  P\varphi_n+U=\varphi_n(P+U)+(1-\varphi_n)U\le\varphi_n(e^{-W}+W)+(1-\varphi_n)W=\varphi_ne^{-W}+W .
+\]
+By Lemma~\ref{lem:one} we have $\varphi_n\le e^{-\omega_n}+\omega_n-a_n$. Since $\omega_n-a_n\ge0$ and $e^{-W}\le1$, it follows that
+\[
+  P\varphi_n+U+a_n\le e^{-W-\omega_n}+(\omega_n-a_n)+W+a_n=e^{-w}+w .\qedhere
+\]
+\end{proof}
+
+\section{The bound is best possible}\label{sec:sharp}
+
+Let $2<p\le4$ and $A,B>0$, and let $Y$ be a real random variable with $\E|Y|^p<\infty$. We construct independent variables $X_i$ with mean zero and the given $A$ and $B$ for which $\E|Y+\sum X_i|^p$ tends to $A+\E|Y+B^{1/2}Z|^p$. With
+Theorem~\ref{thm:vectors} this proves Theorem~\ref{thm:main} (take $Y=0$). It also shows that the bound in Theorem~\ref{thm:extra}(a) is the supremum if $Y$ is real.
+
+Let $n$ be large. We take $n$ variables with the values $\pm(b/n)^{1/2}$, each with probability $\frac12$, and one variable $V$ with the values $\pm n$, each with probability $\frac12an^{-p}$, and $0$ otherwise. The conditions are
+$b+an^{2-p}=B$ and $n^{1-p/2}b^{p/2}+a=A$. If we insert $b=B-an^{2-p}$ in the second equation, then its left side is less than $A$ for $a=0$ and at least $A$ for $a=A$. So there is a solution with $0<a\le A$, and $a\to A$, $b\to B$ as
+$n\to\infty$. Let $S_n$ be the sum of the first $n$ variables. Then
+\[
+  \E|Y+S_n+V|^p=(1-an^{-p})\,\E|Y+S_n|^p+\frac a2\,\E\Bigl|1+\frac{Y+S_n}n\Bigr|^p+\frac a2\,\E\Bigl|1-\frac{Y+S_n}n\Bigr|^p .
+\]
+By the central limit theorem, and because $\E S_n^6\le15b^3$ is bounded, $\E|Y+S_n|^p$ tends to $\E|Y+B^{1/2}Z|^p$. The last two means tend to $1$. So the sum tends to $\E|Y+B^{1/2}Z|^p+A$.\qed
+
+\section{An additional summand that is not symmetric}\label{sec:counter}
+
+\begin{lemma}\label{lem:taylor}
+Let $3<p<4$. For all real $q\ne0$ and $h$ the difference
+\[
+  |q+h|^p-|q|^p\Bigl(1+p\,\frac hq+\frac{p(p-1)}2\,\frac{h^2}{q^2}+\frac{p(p-1)(p-2)}6\,\frac{h^3}{q^3}\Bigr)
+\]
+is at least $0$ and at most $8|q|^{p-4}h^4$.
+\end{lemma}
+
+\begin{proof}
+We divide by $|q|^p$ and write $h$ for $h/q$. So let $q=1$. By Taylor's formula the difference is
+\[
+  \frac{p(p-1)(p-2)(p-3)}6\,h^4\int_0^1(1-\theta)^3|1+\theta h|^{p-4}\,d\theta\ge0 .
+\]
+The integral is at most $1$ for $h\ge0$. For $h=-a<0$ it is at most $\frac1a\int_{1-a}^1|s|^{p-4}ds$. This is $\frac{1-(1-a)^{p-3}}{a(p-3)}\le\frac1{p-3}$ for $a\le1$, and $\frac{1+(a-1)^{p-3}}{a(p-3)}\le\frac2{p-3}$ for $a>1$. So the
+difference is at most $\frac13p(p-1)(p-2)h^4\le8h^4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:extra}(b)}]
+Let $Y_0$ have the values $2$ and $-1$ with the probabilities $\frac13$ and $\frac23$, let $X_1$ be an independent copy of $-Y_0$, and let $Y=\tau Y_0$ with a large number $\tau$. All means are zero, $B=\E X_1^2=2$ and $\E X_1^3=-2$. We use
+Lemma~\ref{lem:taylor} with $q=\tau Y_0$, for a lower bound with $h=X_1$ and for an upper bound with $h=B^{1/2}Z$. The terms with $h$ and $h^2$ have the same means in both cases. The term with $h^3$ has the mean zero for $h=B^{1/2}Z$. Moreover
+$\E(B^{1/2}Z)^4=12$ and $|\tau Y_0|\ge\tau$. Hence
+\begin{align*}
+  \E|Y+X_1|^p-\E|Y+B^{1/2}Z|^p&\ge\frac{p(p-1)(p-2)}6\,\tau^{p-3}\,\E\frac{|Y_0|^p}{Y_0^3}\,\E X_1^3-96\,\tau^{p-4}\\
+  &=\frac{p(p-1)(p-2)}9\bigl(2-2^{p-3}\bigr)\tau^{p-3}-96\,\tau^{p-4} .
+\end{align*}
+Since $3<p<4$, this tends to infinity with $\tau$. But $\E|X_1|^p=(2^p+2)/3$ does not depend on $\tau$.
+\end{proof}
+
+For $p=3.5$ and $\tau=200$ the last line is $5.29$, and $\E|X_1|^p$ is only $4.44$. This does not contradict Theorem~\ref{thm:main}, where $Y$ would also count in $A$ and $B$. The reason for the example is that the third moment of $Z$ is
+$0$, and that the third derivative of $|x|^p$ is unbounded for $p>3$. So for every $X_1$ with $\E X_1^3\ne0$ a constant $Y=\tau$ or $Y=-\tau$ with large $\tau$ violates the stronger form, too.
+
+\section{A question, and two programs}
+
+Let $2<p\le4$. The bound $A+B^{p/2}\E|Z|^p$, with $A=\sum\E\|X_i\|^p$ and $B=\sum\E\|X_i\|^2$, is also true for independent random vectors with mean zero in a space $L_p(\mu)$: apply Theorem~\ref{thm:main} at every point,
+integrate with respect to $\mu$, and use Minkowski's inequality in $L_{p/2}(\mu)$. So the best constant is $1+\E|Z|^p$ in $L_2(\mu)$ and in $L_p(\mu)$. For $q>p$ it is larger, already in the plane with the $\ell_q$ norm: a sum of many
+small independent vectors with the four values $(\pm a,\pm a)$ is nearly a multiple of $(Z_1,Z_2)$ with independent standard normal variables, and the power mean of order $q$ of $|Z_1|$ and $|Z_2|$ is larger than the one of order $p$.
+What is the best constant in $L_q(\mu)$ for $2<q<p$?
+
+Two Python programs without packages and without shared code accompany this note. The program \file{verify.py} tests the theorems on random examples in dimension $1$ and $2$, and an example for
+Theorem~\ref{thm:extra}(b) with exact rational bounds. The program \file{second\_check.py} tests every step of the proofs. The proofs do not depend on them.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Bahr}
+B. von Bahr, On the convergence of moments in the central limit theorem, \href{https://doi.org/10.1214/aoms/1177700055}{\emph{Ann. Math. Statist.} \textbf{36} (1965)}, 808-818.
+
+\bibitem{BU}
+E. V. Bestsennaya and S. A. Utev, Supremum of an even moment of sums of independent random variables, \href{https://doi.org/10.1007/BF00970172}{\emph{Siberian Math. J.} \textbf{32} (1991)}, 139-141.
+
+\bibitem{CET}
+G. Chasapis, A. Eskenazis, and T. Tkocz, Sharp Rosenthal-type inequalities for mixtures and log-concave variables, \href{https://doi.org/10.1112/blms.12786}{\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023)}, 1222-1239,
+\href{https://arxiv.org/abs/2203.04139}{arXiv:2203.04139}.
+
+\bibitem{FHJSZ}
+T. Figiel, P. Hitczenko, W. B. Johnson, G. Schechtman, and J. Zinn, Extremal properties of Rademacher functions with applications to the Khintchine and Rosenthal inequalities,
+\href{https://doi.org/10.1090/S0002-9947-97-01789-3}{\emph{Trans. Amer. Math. Soc.} \textbf{349} (1997)}, 997-1027.
+
+\bibitem{IS97}
+R. Ibragimov and Sh. Sharakhmetov, On an exact constant for the Rosenthal inequality, \href{https://doi.org/10.1137/S0040585X97976155}{\emph{Theory Probab. Appl.} \textbf{42} (1998)}, 294-302 (Russian original 1997).
+
+\bibitem{IS01}
+R. Ibragimov and Sh. Sharakhmetov, The exact constant in the Rosenthal inequality for random variables with mean zero, \href{https://doi.org/10.1137/S0040585X97978762}{\emph{Theory Probab. Appl.} \textbf{46} (2002)}, 127-132
+(Russian original 2001).
+
+\bibitem{P02}
+I. Pinelis, Spherically symmetric functions with a convex second derivative and applications to extremal probabilistic problems, \href{https://doi.org/10.7153/mia-05-02}{\emph{Math. Inequal. Appl.} \textbf{5} (2002)}, 7-26.
+
+\bibitem{P13}
+I. Pinelis, Exact Rosenthal-type inequalities for $p=3$, and related results, \href{https://doi.org/10.1016/j.spl.2013.08.012}{\emph{Statist. Probab. Lett.} \textbf{83} (2013)}, 2634-2637,
+\href{https://arxiv.org/abs/1302.6524}{arXiv:1302.6524}.
+
+\bibitem{P15}
+I. Pinelis, Exact Rosenthal-type bounds, \href{https://doi.org/10.1214/14-AOP942}{\emph{Ann. Probab.} \textbf{43} (2015)}, 2511-2544,
+\href{https://arxiv.org/abs/1304.4609v5}{arXiv:1304.4609v5}.
+
+\bibitem{P18}
+I. Pinelis, Positive-part moments via characteristic functions, and more general expressions, \href{https://doi.org/10.1007/s10959-016-0709-1}{\emph{J. Theoret. Probab.} \textbf{31} (2018)}, 527-555,
+\href{https://arxiv.org/abs/1603.07365}{arXiv:1603.07365}.
+
+\bibitem{PU}
+I. F. Pinelis and S. A. Utev, Estimates of the moments of sums of independent random variables, \href{https://doi.org/10.1137/1129075}{\emph{Theory Probab. Appl.} \textbf{29} (1985)}, 574-577 (Russian original 1984).
+
+\bibitem{Prokhorov}
+Yu. V. Prokhorov, Extremal problems in limit theorems (Russian), \emph{Proc. Sixth All-Union Conf. Theory Prob. Math. Statist. (Vilnius, 1960)}, Vilnius, 1962, 77-84.
+
+\bibitem{Rosenthal}
+H. P. Rosenthal, On the subspaces of $L^p$ $(p>2)$ spanned by sequences of independent random variables, \href{https://doi.org/10.1007/BF02771562}{\emph{Israel J. Math.} \textbf{8} (1970)}, 273-303.
+
+\bibitem{Tyurin}
+I. S. Tyurin, Some optimal bounds in the central limit theorem using zero biasing, \href{https://doi.org/10.1016/j.spl.2011.11.010}{\emph{Statist. Probab. Lett.} \textbf{82} (2012)}, 514-518.
+
+\bibitem{Utev}
+S. A. Utev, Extremal problems in moment inequalities (Russian), \emph{Limit Theorems of Probability Theory, Trudy Inst. Mat.} \textbf{5}, Nauka, Novosibirsk, 1985, 56-75.
+
+\end{thebibliography}
+
+\end{document}
