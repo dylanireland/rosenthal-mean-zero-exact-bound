@@ -66,7 +66,7 @@ long. The second way compares directly and needs an inequality for two cosines.
 They need Python 3.8 or later and no other packages, and each one takes about ten seconds. The last line has to be CONFIRMED. The first
 program knows only the statements. It tests them on 36000 random families of variables and of vectors in the plane, with all
 outcomes enumerated, shows that the bound is nearly reached, and checks one counterexample for p = 7/2 with exact fractions. The second program shares no
-code with the first one. It tests every step of the proofs. Both programs run on GitHub after every change. That the results
+code with the first one. It tests every step of the proofs. That the results
 hold for all random variables rests on the proofs.
 
 How the work was made is stated in the Acknowledgments of the note.
