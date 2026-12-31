@@ -12,7 +12,11 @@ weight to rare large values, and there is no such formula. But H. P. Rosenthal p
 the sum A of the averages of the |X_i|^p. The average of |S|^p is at most a constant times the larger one of A and B^(p/2). The
 constant depends only on p.
 
-The note in this repository, [paper.tex](paper.tex), finds the best constant for 3 < p < 4. It is 1 + E|Z|^p, where Z is a
+Correction of December 30, 2026: the first version of this note called the range 3 < p < 4 new. It is not. Paata Ivanisvili proved it
+first, in a [manuscript of October 2026](https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf) [9]. The author
+did not know that work.
+
+The note in this repository, [paper.tex](paper.tex), finds the best constant for 2 < p <= 4. It is 1 + E|Z|^p, where Z is a
 standard normal variable and E means the average. For p = 3.5 this is 3.1501. More exactly, the largest possible value of
 E|S|^p for given A and B is
 
@@ -34,21 +38,23 @@ Then A = n and B = n, and the bound is n + 3 n^2.
 | p | who | extremal case |
 | --- | --- | --- |
 | 2 < p <= 3 | I. S. Tyurin [2], I. Pinelis [3] | normal variable plus a rare large one |
-| 3 < p < 4 | this note | normal variable plus a rare large one |
+| 3 < p < 4 | P. Ivanisvili [9]; found later and independently in this note | normal variable plus a rare large one |
 | p = 4, 6, 8, ... | E. V. Bestsennaya and S. A. Utev [4] | centered Poisson variable (for p = 4 both are the same) |
-| 4 < p < 5 | open in [3], not treated here | |
+| 4 < p < 5 | P. Ivanisvili [9] in two extreme cases; [companion paper](https://hexagonmath.org/2612.07607); X. Chen and others [10] | centered Poisson variable |
 | p >= 5 | I. Pinelis [3] | centered Poisson variable |
 
 If the X_i are also symmetric (X_i and -X_i have the same distribution), then the answer has been known for all p since 1997 [5, 6, 7].
 In 2001 R. Ibragimov and Sh. Sharakhmetov conjectured [8] that for 2 < p < 4 the best constant is the same without this condition.
-The note completes the proof of this conjecture.
+Ivanisvili completed the proof of this conjecture. The first proof in the note is nearly the same as the one in [9]. The second one is
+different: it does not use Poisson variables, and it works for all 2 < p < 4.
 
-## Two more results in the note
+## Two more statements in the note
 
-1. The bound is also true for random vectors, in any dimension and in any Hilbert space, for all 2 < p <= 4.
+1. The bound is also true for random vectors, in any dimension and in any Hilbert space, for all 2 < p <= 4. This is in [9], too.
 2. There is a stronger form of the bound with one more independent error Y, whose size does not count in A and B. It is true for
-   p <= 3, and Pinelis expected it for 3 < p < 4. The note proves it for symmetric Y, and shows that it is false in general: for
-   every p between 3 and 4 there is a counterexample in which Y has mean zero and only two values.
+   p <= 3, and Pinelis expected it for 3 < p < 4. Ivanisvili showed that it is false in general, and true if the characteristic
+   function of Y is nonnegative [9]. The note proves it for all symmetric Y, and has a short counterexample: for
+   every p between 3 and 4 there is one in which Y has mean zero and only two values.
 
 ## The idea of the proof
 
@@ -88,6 +94,10 @@ How the work was made is stated in the Acknowledgments of the note.
    997-1027.
 8. R. Ibragimov and Sh. Sharakhmetov, [The exact constant in the Rosenthal inequality for random variables with mean
    zero](https://doi.org/10.1137/S0040585X97978762), Theory Probab. Appl. 46 (2002), 127-132.
+9. P. Ivanisvili, [The exact Rosenthal bound for independent zero-mean summands when 3 <= p <= 4, and in the two extreme regimes when
+   4 < p < 5](https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf), manuscript, October 27, 2026.
+10. X. Chen, H. Hu, Y. Hu, J. Li, W. Wang and L. Yang, [The completion of the exact Rosenthal bound and the transition at the fourth
+    moment](https://arxiv.org/abs/2612.42521), arXiv:2612.42521, December 26, 2026.
 
 ## License and citation
 

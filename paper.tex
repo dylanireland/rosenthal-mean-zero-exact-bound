@@ -33,10 +33,11 @@
 \begin{abstract}
 Let $S$ be a sum of independent random variables $X_1,\dots,X_n$ with mean zero, and let $A=\sum E|X_i|^p$ and $B=\sum E X_i^2$. We show that for
 $2<p\le4$ the supremum of $E|S|^p$ for given $A$ and $B$ is $A+B^{p/2}E|Z|^p$, where $Z$ is a standard normal variable. So the best constant in Rosenthal's
-inequality $E|S|^p\le C\max(A,B^{p/2})$ is $1+E|Z|^p$, as Ibragimov and Sharakhmetov conjectured in 2001. New is the range $3<p<4$, which Pinelis left open in
-2015. For $p\le3$ the result is due to Tyurin and Pinelis. The bound also holds for random vectors in a Hilbert space. For $p\le3$ there is a stronger form with an
-additional independent summand $Y$, and Pinelis expected it for $3<p<4$, too. We prove it for symmetric $Y$, and we show that for every $p$ in $(3,4)$ it
-fails for some $Y$ with mean zero and only two values.
+inequality $E|S|^p\le C\max(A,B^{p/2})$ is $1+E|Z|^p$, as Ibragimov and Sharakhmetov conjectured in 2001. For $p\le3$ this is due to Tyurin and Pinelis. The range $3<p<4$, which
+Pinelis left open in 2015, was first settled by Ivanisvili in October 2026, also for random vectors in a Hilbert space. We found nearly the same proof later, without knowing that work,
+and we add a second proof for all $2<p<4$ that does not use Poisson variables. For $p\le3$ there is a stronger form with an
+additional independent summand $Y$, and Pinelis expected it for $3<p<4$, too. Ivanisvili showed that it is false in general and true if the characteristic function of $Y$ is nonnegative.
+We prove it for all symmetric $Y$, and we give a short counterexample in which $Y$ has mean zero and only two values.
 \end{abstract}
 
 \maketitle
@@ -53,7 +54,7 @@ where $C_p$ depends on $p$ only, and not on $n$ or on the distributions. Both nu
 normal, and $\E|S|^p$ is close to $B^{p/2}\E|Z|^p$, where $Z$ is a standard normal variable. If there is only one error, then $\E|S|^p=A$. The inequality comes from the
 geometry of Banach spaces. It is a standard tool in probability theory and statistics, for example for error bounds and for the speed of convergence in laws of large numbers.
 
-The \emph{best constant} in \eqref{eq:rosenthal} is the smallest $C_p$ for which the inequality is always true. This note finds it for $3<p<4$, where it was not known.
+The \emph{best constant} in \eqref{eq:rosenthal} is the smallest $C_p$ for which the inequality is always true. This note finds it for $2<p\le4$. The case $3<p<4$ is due to Ivanisvili \cite{Iv}, see below.
 In fact we find the largest possible value of $\E|S|^p$ for all given $A$ and $B$.
 
 \begin{theorem}\label{thm:main}
@@ -81,8 +82,11 @@ variable is a difference of two Poisson variables (Utev \cite{Utev}). See \cite{
 If the $X_i$ only have mean zero, then the supremum was found for $p=4,6,8,\dots$ by Bestsennaya and Utev \cite{BU}. Ibragimov and Sharakhmetov \cite{IS01} found the best constant for
 these $p$, and conjectured that for $2<p<4$ it is the same as for symmetric variables (p.~130 there). Pinelis \cite[Theorem~1.3]{P15} gives the exact bound for $p\ge5$, where a centered Poisson variable
 is extremal, and treats $p=4$ as well. For $2<p\le3$ the answer is as in Theorem~\ref{thm:main} \cite[Theorem~1.5]{P15}; this is based on a theorem of Tyurin
-\cite{Tyurin}; for $p=3$ see also \cite{P13}. About the rest Pinelis writes: \emph{The cases $p\in(3,4)$ and $p\in(4,5)$ remain open.} So the range $3<p<4$ of Theorem~\ref{thm:main} is new, and
-it completes the proof of the conjecture for $2<p<4$. The range $4<p<5$, which is the other open case of \cite{P15}, needs other methods and is not treated here.
+\cite{Tyurin}; for $p=3$ see also \cite{P13}. About the rest Pinelis writes: \emph{The cases $p\in(3,4)$ and $p\in(4,5)$ remain open.}
+
+The range $3<p<4$ of Theorem~\ref{thm:main} was first proved by Ivanisvili \cite{Iv}, in a manuscript of October 2026. This completes the proof of the conjecture for $2<p<4$. The first version of this note, of
+December 25, 2026, called this range new. That was wrong: the author did not know \cite{Iv} then. The proof in Section~\ref{sec:poisson} was found independently, but it is nearly the same as the one in \cite{Iv}. The
+second proof in Section~\ref{sec:direct} is different. The range $4<p<5$, which is the other open case of \cite{P15}, needs other methods and is not treated here; see \cite{Companion,CHHLWY}.
 
 \smallskip\noindent\emph{Random vectors.} The bound does not depend on the dimension. Let $H$ be a real separable Hilbert space.
 
@@ -94,10 +98,11 @@ mean zero and the same covariance as $S$. With $A=\sum\E|X_i|^p$ and $B=\sum\E|X
 \]
 \end{theorem}
 
-So the best constant for mean-zero vectors in $H$ is again $1+\E|Z|^p$. We have not found this result in the literature for any $p<4$.
+So the best constant for mean-zero vectors in $H$ is again $1+\E|Z|^p$. This is also in \cite[Corollary~B]{Iv}.
 
 \smallskip\noindent\emph{An additional summand.} Theorem~1.5 in \cite{P15} is stronger. It has a further random variable $Y$ that is independent of the $X_i$: for $2<p\le3$ and every $Y$ with $\E|Y|^p<\infty$ the
-supremum of $\E|Y+S|^p$ for given $A$ and $B$ is $A+\E|Y+B^{1/2}Z|^p$. Pinelis expected the same for $3<p<4$. This is true for symmetric $Y$, but not in general, not even if $Y$ has mean zero.
+supremum of $\E|Y+S|^p$ for given $A$ and $B$ is $A+\E|Y+B^{1/2}Z|^p$. Pinelis expected the same for $3<p<4$. Ivanisvili \cite[Theorems~D and~E]{Iv} proved this for all $Y$ with a nonnegative
+characteristic function, and showed that it is false in general, also for some $Y$ with mean zero and two values. We prove it for all symmetric $Y$, and give a short proof of the second fact.
 
 \begin{theorem}\label{thm:extra}
 Let $3<p<4$. \textup{(a)} In Theorem~\textup{\ref{thm:vectors}}, let $Y$ be a symmetric random vector in $H$ with $\E|Y|^p<\infty$ that is independent of $X_1,\dots,X_n$ and of $G$. Then $\E|Y+S|^p\le A+\E|Y+G|^p$.
@@ -216,7 +221,7 @@ Since $|\rho|\le1$, Lemma~\ref{lem:twosided} gives \eqref{eq:condition} for $V=T
 \noindent\emph{Remark on infinitely divisible vectors.} We needed $p\ge3$ only for Lemma~\ref{lem:poisson}. Let $2<p<4$, and let $T$ be any infinitely divisible random vector in $\RR^d$ with mean zero, $\E|T|^2<\infty$ and L\'evy measure
 $\nu$. Let $G$ be normal with mean zero and the same covariance as $T$, and let $Y$ be symmetric and independent of $T$ and of $G$, with $\E|Y|^p<\infty$. Then $\E|Y+T|^p\le\int|x|^p\,\nu(dx)+\E|Y+G|^p$.
 Indeed, by the L\'evy-Khinchin formula $\E e^{i\ip tT}=e^{-u(t)+iv(t)}$ with $u(t)=\frac12Q(t)+\int(1-\cos\ip tx)\,\nu(dx)$ and $v(t)=\int(\sin\ip tx-\ip tx)\,\nu(dx)$, where $Q\ge0$ is a quadratic form, and
-$w(t)=\frac12\E\ip tT^2=\frac12Q(t)+\frac12\int\ip tx^2\,\nu(dx)$. The proofs of Lemmas~\ref{lem:principle} and~\ref{lem:twosided} remain true with $\int F(x)\,\nu(dx)$ in place of $\sum_i\E F(X_i)$.
+$w(t)=\frac12\E\ip tT^2=\frac12Q(t)+\frac12\int\ip tx^2\,\nu(dx)$. The proofs of Lemmas~\ref{lem:principle} and~\ref{lem:twosided} remain true with $\int F(x)\,\nu(dx)$ in place of $\sum_i\E F(X_i)$; the term $\frac12Q$ occurs in both $u$ and $w$, so it does not change $w-u$, and the bound for $v^2$ remains true.
 
 \section{A proof for all $2<p<4$ without Poisson variables}\label{sec:direct}
 
@@ -330,12 +335,12 @@ Since $3<p<4$, this tends to infinity with $\tau$. But $\E|X_1|^p=(2^p+2)/3$ doe
 \end{proof}
 
 For $p=3.5$ and $\tau=200$ the last line is $5.29$, and $\E|X_1|^p$ is only $4.44$. This does not contradict Theorem~\ref{thm:main}, where $Y$ would also count in $A$ and $B$. The reason for the example is that the third moment of $Z$ is
-$0$, and that the third derivative of $|x|^p$ is unbounded for $p>3$. So for every $X_1$ with $\E X_1^3\ne0$ a constant $Y=\tau$ or $Y=-\tau$ with large $\tau$ violates the stronger form, too.
+$0$, and that the third derivative of $|x|^p$ is unbounded for $p>3$. So for every $X_1$ with mean zero, $\E|X_1|^p<\infty$ and $\E X_1^3\ne0$ a constant $Y=\tau$ or $Y=-\tau$ with large $\tau$ violates the stronger form, too.
 
 \section{A question, and two programs}
 
 Let $2<p\le4$. The bound $A+B^{p/2}\E|Z|^p$, with $A=\sum\E\|X_i\|^p$ and $B=\sum\E\|X_i\|^2$, is also true for independent random vectors with mean zero in a space $L_p(\mu)$: apply Theorem~\ref{thm:main} at every point,
-integrate with respect to $\mu$, and use Minkowski's inequality in $L_{p/2}(\mu)$. So the best constant is $1+\E|Z|^p$ in $L_2(\mu)$ and in $L_p(\mu)$. For $q>p$ it is larger, already in the plane with the $\ell_q$ norm: a sum of many
+integrate with respect to $\mu$, and use Minkowski's inequality in $L_{p/2}(\mu)$ (see also \cite[Corollary~C]{Iv}). So the best constant is $1+\E|Z|^p$ in $L_2(\mu)$ and in $L_p(\mu)$. For $q>p$ it is larger if the space has at least two dimensions, already in the plane with the $\ell_q$ norm: a sum of many
 small independent vectors with the four values $(\pm a,\pm a)$ is nearly a multiple of $(Z_1,Z_2)$ with independent standard normal variables, and the power mean of order $q$ of $|Z_1|$ and $|Z_2|$ is larger than the one of order $p$.
 What is the best constant in $L_q(\mu)$ for $2<q<p$?
 
@@ -358,6 +363,10 @@ E. V. Bestsennaya and S. A. Utev, Supremum of an even moment of sums of independ
 G. Chasapis, A. Eskenazis, and T. Tkocz, Sharp Rosenthal-type inequalities for mixtures and log-concave variables, \href{https://doi.org/10.1112/blms.12786}{\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023)}, 1222-1239,
 \href{https://arxiv.org/abs/2203.04139}{arXiv:2203.04139}.
 
+\bibitem{CHHLWY}
+X. Chen, H. Hu, Y. Hu, J. Li, W. Wang, and L. Yang, The completion of the exact Rosenthal bound and the transition at the fourth moment, preprint, December 26, 2026,
+\href{https://arxiv.org/abs/2612.42521}{arXiv:2612.42521}.
+
 \bibitem{FHJSZ}
 T. Figiel, P. Hitczenko, W. B. Johnson, G. Schechtman, and J. Zinn, Extremal properties of Rademacher functions with applications to the Khintchine and Rosenthal inequalities,
 \href{https://doi.org/10.1090/S0002-9947-97-01789-3}{\emph{Trans. Amer. Math. Soc.} \textbf{349} (1997)}, 997-1027.
@@ -368,6 +377,13 @@ R. Ibragimov and Sh. Sharakhmetov, On an exact constant for the Rosenthal inequa
 \bibitem{IS01}
 R. Ibragimov and Sh. Sharakhmetov, The exact constant in the Rosenthal inequality for random variables with mean zero, \href{https://doi.org/10.1137/S0040585X97978762}{\emph{Theory Probab. Appl.} \textbf{46} (2002)}, 127-132
 (Russian original 2001).
+
+\bibitem{Companion}
+D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $p>4$, December 2026, \href{https://hexagonmath.org/2612.07607}{hexagon:2612.07607}.
+
+\bibitem{Iv}
+P. Ivanisvili, The exact Rosenthal bound for independent zero-mean summands when $3\le p\le4$, and in the two extreme regimes when $4<p<5$, manuscript, October 27, 2026,
+\href{https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf}{paatai.github.io/ai-proofs}.
 
 \bibitem{P02}
 I. Pinelis, Spherically symmetric functions with a convex second derivative and applications to extremal probabilistic problems, \href{https://doi.org/10.7153/mia-05-02}{\emph{Math. Inequal. Appl.} \textbf{5} (2002)}, 7-26.
