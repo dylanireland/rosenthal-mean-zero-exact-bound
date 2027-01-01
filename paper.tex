@@ -37,7 +37,8 @@ inequality $E|S|^p\le C\max(A,B^{p/2})$ is $1+E|Z|^p$, as Ibragimov and Sharakhm
 Pinelis left open in 2015, was first settled by Ivanisvili in October 2026, also for random vectors in a Hilbert space. We found nearly the same proof later, without knowing that work,
 and we add a second proof for all $2<p<4$ that does not use Poisson variables. For $p\le3$ there is a stronger form with an
 additional independent summand $Y$, and Pinelis expected it for $3<p<4$, too. Ivanisvili showed that it is false in general and true if the characteristic function of $Y$ is nonnegative.
-We prove it for all symmetric $Y$, and we give a short counterexample in which $Y$ has mean zero and only two values.
+Mausberg showed in December 2026 that it is true for all $A$ and $B$ if and only if $Y$ is symmetric. We give a similar proof for symmetric random vectors $Y$ in a Hilbert space,
+and a short counterexample in which $Y$ has mean zero and only two values.
 \end{abstract}
 
 \maketitle
@@ -102,7 +103,10 @@ So the best constant for mean-zero vectors in $H$ is again $1+\E|Z|^p$. This is 
 
 \smallskip\noindent\emph{An additional summand.} Theorem~1.5 in \cite{P15} is stronger. It has a further random variable $Y$ that is independent of the $X_i$: for $2<p\le3$ and every $Y$ with $\E|Y|^p<\infty$ the
 supremum of $\E|Y+S|^p$ for given $A$ and $B$ is $A+\E|Y+B^{1/2}Z|^p$. Pinelis expected the same for $3<p<4$. Ivanisvili \cite[Theorems~D and~E]{Iv} proved this for all $Y$ with a nonnegative
-characteristic function, and showed that it is false in general, also for some $Y$ with mean zero and two values. We prove it for all symmetric $Y$, and give a short proof of the second fact.
+characteristic function, and showed that it is false in general, also for some $Y$ with mean zero and two values. Ivanisvili left open the case of symmetric $Y$ whose characteristic function changes sign.
+This case was settled by Mausberg \cite{Mausberg}, in a manuscript of December 15, 2026: for $3<p<4$ and real $Y$ the formula is true for all $A,B>0$ if and only if $Y$ is symmetric, and the same holds
+for random vectors in $\RR^d$ if the covariance of $S$ is fixed instead of $B$. The first versions of this note did not mention this work. We give a similar proof for symmetric $Y$ in a Hilbert space, and a
+short proof that the formula can fail for $Y$ with mean zero and two values.
 
 \begin{theorem}\label{thm:extra}
 Let $3<p<4$. \textup{(a)} In Theorem~\textup{\ref{thm:vectors}}, let $Y$ be a symmetric random vector in $H$ with $\E|Y|^p<\infty$ that is independent of $X_1,\dots,X_n$ and of $G$. Then $\E|Y+S|^p\le A+\E|Y+G|^p$.
@@ -384,6 +388,10 @@ D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $p
 \bibitem{Iv}
 P. Ivanisvili, The exact Rosenthal bound for independent zero-mean summands when $3\le p\le4$, and in the two extreme regimes when $4<p<5$, manuscript, October 27, 2026,
 \href{https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf}{paatai.github.io/ai-proofs}.
+
+\bibitem{Mausberg}
+S. Mausberg, A symmetric shift in the exact Rosenthal bound, chapter of \emph{Arithmetic reconstruction}, manuscript, December 15, 2026,
+\href{https://github.com/SamMausberg/arithmetic-reconstruction/blob/v2026.12.15/manuscript/chapters/moments23.tex}{github.com/SamMausberg/arithmetic-reconstruction}.
 
 \bibitem{P02}
 I. Pinelis, Spherically symmetric functions with a convex second derivative and applications to extremal probabilistic problems, \href{https://doi.org/10.7153/mia-05-02}{\emph{Math. Inequal. Appl.} \textbf{5} (2002)}, 7-26.

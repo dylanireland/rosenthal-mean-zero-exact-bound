@@ -14,7 +14,7 @@ abstract: >-
   repository has a note that proves that for 2 < p <= 4 the largest value of E|S|^p for given A and B is
   A + B^(p/2) E|Z|^p, where Z is a standard normal variable. So the best constant in Rosenthal's inequality is 1 + E|Z|^p, as
   Ibragimov and Sharakhmetov conjectured in 2001. The range 3 < p < 4 was first settled by P. Ivanisvili in October 2026, also
-  for random vectors in a Hilbert space; the note has a second, different proof. A stronger form with an additional summand is proved for symmetric summands and refuted in
+  for random vectors in a Hilbert space; the note has a second, different proof. A stronger form with an additional summand is proved for symmetric summands (for real variables first by S. Mausberg) and refuted in
   general. Two programs test the theorems and the steps of the proofs. Not peer reviewed. The programs are under the MIT License. The
   note and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 keywords:

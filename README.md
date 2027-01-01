@@ -53,7 +53,9 @@ different: it does not use Poisson variables, and it works for all 2 < p < 4.
 1. The bound is also true for random vectors, in any dimension and in any Hilbert space, for all 2 < p <= 4. This is in [9], too.
 2. There is a stronger form of the bound with one more independent error Y, whose size does not count in A and B. It is true for
    p <= 3, and Pinelis expected it for 3 < p < 4. Ivanisvili showed that it is false in general, and true if the characteristic
-   function of Y is nonnegative [9]. The note proves it for all symmetric Y, and has a short counterexample: for
+   function of Y is nonnegative [9]. Samuel Mausberg showed in a manuscript of December 15, 2026 that for 3 < p < 4 it is true for
+   all A and B exactly if Y is symmetric [11]. The first versions of this note did not mention that work. The note gives a similar
+   proof for symmetric random vectors Y in any Hilbert space, and has a short counterexample: for
    every p between 3 and 4 there is one in which Y has mean zero and only two values.
 
 ## The idea of the proof
@@ -98,6 +100,9 @@ How the work was made is stated in the Acknowledgments of the note.
    4 < p < 5](https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf), manuscript, October 27, 2026.
 10. X. Chen, H. Hu, Y. Hu, J. Li, W. Wang and L. Yang, [The completion of the exact Rosenthal bound and the transition at the fourth
     moment](https://arxiv.org/abs/2612.42521), arXiv:2612.42521, December 26, 2026.
+11. S. Mausberg, [A symmetric shift in the exact Rosenthal
+    bound](https://github.com/SamMausberg/arithmetic-reconstruction/blob/v2026.12.15/manuscript/chapters/moments23.tex), chapter of
+    "Arithmetic reconstruction", manuscript, December 15, 2026.
 
 ## License and citation
 
